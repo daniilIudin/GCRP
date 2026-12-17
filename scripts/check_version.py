@@ -1,7 +1,7 @@
 """Fail if the release version is not consistent across the repository.
 
 Checks pyproject.toml, src/gcrp/__init__.py, the newest CHANGELOG.md entry and
-the version line in README.md. With --tag vX.Y.Z (used by the release workflow)
+the version lines in README.md and README.ru.md. With --tag vX.Y.Z (used by the release workflow)
 the tag must match too.
 """
 from __future__ import annotations
@@ -28,7 +28,9 @@ def main() -> int:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     found["CHANGELOG.md (top entry)"] = re.search(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.M).group(1)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    found["README.md"] = re.search(r"Версия исходного кода в этой ветке: \*\*(\d+\.\d+\.\d+)\*\*", readme).group(1)
+    found["README.md"] = re.search(r"Source version on this branch: \*\*(\d+\.\d+\.\d+)\*\*", readme).group(1)
+    readme_ru = (ROOT / "README.ru.md").read_text(encoding="utf-8")
+    found["README.ru.md"] = re.search(r"Версия исходного кода в этой ветке: \*\*(\d+\.\d+\.\d+)\*\*", readme_ru).group(1)
     if tag:
         found["git tag"] = tag.removeprefix("v")
 

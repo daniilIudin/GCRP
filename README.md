@@ -4,320 +4,79 @@
 
 <br>
 
-[![Последний релиз](https://img.shields.io/github/v/release/daniilIudin/GCRP?style=flat-square&color=6DD9CD&label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/daniilIudin/GCRP/releases/latest)
+[![Release](https://img.shields.io/github/v/release/daniilIudin/GCRP?style=flat-square&color=6DD9CD)](https://github.com/daniilIudin/GCRP/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/daniilIudin/GCRP/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/daniilIudin/GCRP/actions/workflows/ci.yml)
-[![Скачиваний](https://img.shields.io/github/downloads/daniilIudin/GCRP/total?style=flat-square&color=6DD9CD&label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9)](https://github.com/daniilIudin/GCRP/releases)
+[![Downloads](https://img.shields.io/github/downloads/daniilIudin/GCRP/total?style=flat-square&color=6DD9CD)](https://github.com/daniilIudin/GCRP/releases)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?style=flat-square)
-![Платформы](https://img.shields.io/badge/macOS%20(Apple%20Silicon)%20%C2%B7%20Windows%20x64-132139?style=flat-square)
+![Platforms](https://img.shields.io/badge/macOS%20(Apple%20Silicon)%20%C2%B7%20Windows%20x64-132139?style=flat-square)
 
-**Локальная научная платформа для воспроизводимого анализа шаровых скоплений по данным Gaia DR4.**
-Выберите скопление, загрузите наблюдения из Gaia, оцените вероятность членства звёзд и получите диаграммы, карты и отчёты. Всё работает на вашем компьютере, сервер и GPU не нужны.
+**English** · [Русский](README.ru.md)
 
-[Скачать](#-скачать) · [Что умеет](#-что-умеет) · [Быстрый старт](#-быстрый-старт) · [Документация](#-документация) · [English](#english)
+**A local, reproducible research platform for globular clusters in Gaia DR4.**
+Pick a cluster, fetch Gaia observations, estimate stellar membership, and get charts, sky maps and reports. Everything runs on your computer: no server, no GPU.
+
+[Download](#download) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation)
 
 </div>
 
 ---
 
-## ⬇ Скачать
+## Download
 
-| | Файл | Требования |
+| | File | Requirements |
 |---|---|---|
-| <img src="https://cdn.simpleicons.org/apple/EDF4FF" height="18"> **macOS** | [**GCRP-mac-arm64.zip**](https://github.com/daniilIudin/GCRP/releases/latest/download/GCRP-mac-arm64.zip) | macOS 14 или новее, Apple Silicon (M1 и новее) |
-| <img src="https://cdn.simpleicons.org/windows11/6DD9CD" height="18"> **Windows** | [**GCRP-windows-x64.exe**](https://github.com/daniilIudin/GCRP/releases/latest/download/GCRP-windows-x64.exe) | Windows 11 x64, права администратора не нужны |
+| <img src="https://cdn.simpleicons.org/apple/EDF4FF" height="18"> **macOS** | [**GCRP-mac-arm64.zip**](https://github.com/daniilIudin/GCRP/releases/latest/download/GCRP-mac-arm64.zip) | macOS 14+, Apple Silicon |
+| <img src="https://cdn.simpleicons.org/windows11/6DD9CD" height="18"> **Windows** | [**GCRP-windows-x64.exe**](https://github.com/daniilIudin/GCRP/releases/latest/download/GCRP-windows-x64.exe) | Windows 11 x64, no admin rights needed |
 
-Эти ссылки всегда ведут на **последний стабильный релиз**. Контрольные суммы: [SHA256SUMS](https://github.com/daniilIudin/GCRP/releases/latest/download/SHA256SUMS). Предыдущие версии с номерами в названиях файлов: [все релизы](https://github.com/daniilIudin/GCRP/releases).
+These links always serve the **latest stable release** ([checksums](https://github.com/daniilIudin/GCRP/releases/latest/download/SHA256SUMS) · [all versions](https://github.com/daniilIudin/GCRP/releases)).
 
-**Перед первым запуском:**
+Before the first launch:
 
-1. Установите [CPython 3.11](https://www.python.org/downloads/release/python-3119/). При первом открытии GCRP скачает научные библиотеки из PyPI (нужен интернет, один раз).
-2. **macOS:** распакуйте ZIP, перенесите `GCRP.app` в «Программы» и откройте. Приложение не нотаризовано Apple, поэтому система может заблокировать первый запуск. Откройте «Системные настройки → Конфиденциальность и безопасность» и нажмите «Всё равно открыть».
-3. **Windows:** запустите `.exe`. У установщика нет сертификата подписи, поэтому SmartScreen может показать предупреждение: «Подробнее → Выполнить в любом случае». Запуск на Windows пока не проверялся на реальном компьютере, об ошибках пишите в [issues](https://github.com/daniilIudin/GCRP/issues/new/choose).
-4. Для загрузки новых наблюдений нужен токен [Gaia@AIP](https://gaia.aip.de/). Просмотр уже полученных результатов работает без сети.
+1. Install [CPython 3.11](https://www.python.org/downloads/release/python-3119/). On first start GCRP downloads its scientific libraries from PyPI (internet needed once).
+2. **macOS:** unzip, move `GCRP.app` to Applications, open it. The app is not notarized by Apple; if macOS blocks it, go to System Settings → Privacy & Security → *Open Anyway*.
+3. **Windows:** run the `.exe`. It is not code-signed, so SmartScreen may warn: *More info → Run anyway*. The Windows build has not yet been verified on real hardware; please [report problems](https://github.com/daniilIudin/GCRP/issues/new/choose).
+4. Fetching new data needs a [Gaia@AIP](https://gaia.aip.de/) token. Browsing existing results works offline.
 
-Подробно: [установка, обновление и выход](desktop/INSTALL.md).
+> Source version on this branch: **1.1.1**
 
-> Версия исходного кода в этой ветке: **1.1.1**
+## Features
 
-## ✨ Что умеет
+- **Cluster catalogue:** 40,000+ objects (SIMBAD, Harris); search by name, alias or number.
+- **Resilient Gaia DR4 downloads:** full cone queries, saved jobs, resume from a verified fragment, visible auto-retry state.
+- **Membership probabilities:** error- and covariance-aware mixture model; compare XD, CatBoost, random forest, GMM and HDBSCAN; per-star score breakdown.
+- **Charts and Lab:** colour–magnitude, proper motions, profiles; select stars with a box or lasso, save groups, export their data.
+- **Sky map** with DSS2 imagery and motion vectors; **custom chart builder** (filters, trends, correlations, up to 4 overlaid runs).
+- **Export:** CSV, FITS, Parquet, PDF, DOCX, standalone HTML report.
+- **Reproducible:** every run stores its config, library versions, checksums and a code snapshot.
+- **Phone access** over your local network (HTTPS + QR code, opt-in).
 
-- **Каталог скоплений.** Более 40 тысяч объектов из SIMBAD и каталога Харриса, поиск по основным и альтернативным названиям, номеру и популярным русским названиям.
-- **Надёжная загрузка из Gaia DR4.** Полные конусы без глобального `TOP N`, сохранённые задания, продолжение с проверенного фрагмента после обрыва, понятное состояние автоповторов.
-- **Вероятность членства.** Смесовая модель с учётом ошибок, ковариаций и пропусков. Можно сравнить XD, CatBoost, случайный лес, GMM и HDBSCAN. Для звезды виден разбор оценки.
-- **Диаграммы и «Лаборатория».** Цвет — звёздная величина, собственные движения, профили. Выделяйте группу рамкой или лассо, сохраняйте её и выгружайте данные.
-- **Карта неба.** Снимок DSS2 с положениями Gaia и векторами движения.
-- **Свои графики.** Конструктор с фильтрами, шкалами, трендом, корреляциями и наложением до четырёх запусков. PNG, SVG, HTML.
-- **Сравнение скоплений и исследований**, серии запусков, проекты и архив.
-- **Экспорт.** CSV, FITS, Parquet, PDF, DOCX и автономный HTML-отчёт.
-- **Воспроизводимость.** Для каждого запуска сохраняются конфигурация, версии библиотек, контрольные суммы и снимок кода.
-- **Доступ с телефона** в локальной сети по HTTPS и QR-коду (включается явно).
+> **Scientific caveat.** Membership probabilities are not externally calibrated and the model has known limits in dense cluster cores. Verify results against the literature. See [methodology](docs/methodology.md) and [verification protocol](docs/verification_protocol.md) (Russian).
 
-> **Научная оговорка.** Вероятности членства не откалиброваны извне, а в плотных ядрах скоплений модель имеет известные ограничения. Результаты требуют проверки по литературе. См. [методологию](docs/methodology.md) и [протокол проверок](docs/verification_protocol.md).
+## Quick start
 
-## 🚀 Быстрый старт
+1. Install and open the app. In **Каталог** (Catalogue) find a cluster, e.g. `NGC 5272` (M 3), click **Начать исследование** (Start study), choose models and click **Запустить исследование** (Run).
+2. Watch progress on the study card; interrupted downloads resume automatically.
+3. When the study appears under **Исследования → Готовые** (Studies → Ready), open its charts, Lab, sky map and export.
 
-1. Скачайте и запустите приложение (см. выше).
-2. В разделе **Каталог** найдите скопление, например `NGC 5272` (M 3), нажмите **Начать исследование**, выберите модели и нажмите **Запустить исследование**.
-3. Дождитесь загрузки. Прогресс виден в карточке исследования, а при обрыве связи GCRP продолжит сам.
-4. Когда исследование появится в **Исследования → Готовые**, откройте его: **Диаграммы**, **Лаборатория**, **Карта неба**, **Экспорт**.
-
-Из командной строки (установка из исходников):
+From source:
 
 ```sh
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock.txt      # Windows: .venv\Scripts\python.exe
 .venv/bin/python -m pip install --no-deps -e .
-.venv/bin/python -m streamlit run src/gcrp/ui.py              # откройте http://127.0.0.1:8501
-```
-
-```sh
-gcrp catalogue --search "NGC 5139"            # поиск в каталоге
-gcrp new-run "NGC 5272" --plan-only           # посмотреть план загрузки
-gcrp new-run "NGC 5272" --radius 0.75         # запустить исследование
-```
-
-## 📚 Документация
-
-| | |
-|---|---|
-| [Руководство пользователя](docs/user_guide.md) | Все разделы приложения пошагово |
-| [Установка и обновление](desktop/INSTALL.md) | macOS, Windows, локальная сеть |
-| [Методология](docs/methodology.md) | Как оценивается членство и что это значит |
-| [Архитектура](docs/architecture.md) | Устройство проекта |
-| [Проверки и ограничения](docs/verification_protocol.md) | Что проверено, а что нет |
-| [История изменений](CHANGELOG.md) | Что нового в каждой версии |
-| [Сборка установщиков](desktop/BUILD.md) | Для разработчиков |
-| [Участие в разработке](CONTRIBUTING.md) | Как предложить изменение |
-| [Безопасность](SECURITY.md) | Как сообщить об уязвимости |
-
-## 🤝 Участие
-
-Ошибки и идеи принимаются в [Issues](https://github.com/daniilIudin/GCRP/issues/new/choose), код — через pull request. Правила описаны в [CONTRIBUTING.md](CONTRIBUTING.md). Не публикуйте свой токен Gaia@AIP в issue.
-
-## English
-
-**GCRP** is a local, reproducible research platform for Gaia DR4 globular clusters: catalogue search, resumable Gaia@AIP downloads, probabilistic membership models (XD, CatBoost, random forest, GMM/HDBSCAN), interactive charts, a sky map with DSS2 imagery, and CSV/FITS/Parquet/PDF/DOCX exports. It runs entirely on your machine (macOS on Apple Silicon, Windows x64). The interface and documentation are in Russian.
-
-**Download:** [macOS (Apple Silicon)](https://github.com/daniilIudin/GCRP/releases/latest/download/GCRP-mac-arm64.zip) · [Windows x64](https://github.com/daniilIudin/GCRP/releases/latest/download/GCRP-windows-x64.exe) · [all releases](https://github.com/daniilIudin/GCRP/releases). You need CPython 3.11 installed, and a [Gaia@AIP](https://gaia.aip.de/) token to fetch new data. Membership probabilities are not externally calibrated.
-
-## Благодарности и данные
-
-Результаты GCRP опираются на Gaia DR4 ([ESA/Gaia/DPAC](https://gea.esac.esa.int/archive/documentation/GDR4/)), [Gaia@AIP](https://gaia.aip.de/cms/services/scripted-access/), [SIMBAD](https://simbad.cds.unistra.fr/), каталог [Харриса](https://physics.mcmaster.ca/Fac_Harris/mwgc.dat), [Vasiliev–Baumgardt v2](https://doi.org/10.5281/zenodo.4891252) и [HUGS](https://doi.org/10.17909/T9810F). Сохраняйте acknowledgement ESA/Gaia/DPAC/AIP в публикациях. Сторонние компоненты перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
----
-
-# Подробности
-
-## Текущий статус
-
-Исследовательская версия: реализованы каталог, многоступенчатая загрузка,
-версионное хранение, вероятностная модель, профили, внешние сопоставления,
-локальный интерфейс и экспорт. Полная готовность по ТЗ и обработка всего
-каталога пока не объявлены. Реальные проверки выявили ограничения модели
-в плотном центре; вероятности не считаются внешне откалиброванными.
-
-Переменная авторизации совместима с предыдущим проектом: `GAIA_TOKEN`.
-Также поддерживаются `GAIA_AIP_TOKEN`, `AIP_TOKEN` и путь `GCRP_ENV_FILE`.
-HTTP-клиент использует `trust_env=False`. Секреты не записываются в отчёты.
-
-Исходные наблюдения, подготовленные таблицы и научные результаты хранятся
-раздельно. Каталожная принадлежность объекта и возможность его исследования
-по Gaia — разные свойства; экстрагалактические объекты не исключаются из реестра.
-
-## Запуск
-
-Для устанавливаемого приложения см. [инструкцию для macOS и Windows](desktop/INSTALL.md).
-Ниже описан запуск проекта из исходного кода.
-
-Windows 11: Python 3.11, PowerShell в папке проекта, `./start.ps1`.
-Первый запуск создаёт окружение. Если политика ОС запрещает скрипты:
-
-```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
-.venv\Scripts\python.exe -m pip install --no-deps -e .
-.venv\Scripts\python.exe -m streamlit run src\gcrp\ui.py
-```
-
-macOS/Linux:
-
-```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock.txt
-.venv/bin/python -m pip install --no-deps -e .
-.venv/bin/python -m streamlit run src/gcrp/ui.py
-```
-
-Открыть `http://127.0.0.1:8501`. Сервер и GPU не нужны. Проверка на целевом
-Windows/i5 ещё требуется: текущая фактическая проверка — macOS/ARM64.
-Системные зависимости keyring выбираются для соответствующей ОС.
-
-`gcrp configure-token` сохраняет скрыто вводимый токен в системном хранилище.
-В приложении те же операции доступны в боковой панели «Профиль». Текущий
-режим отображается сразу. Новый токен применяется к новым операциям без
-перезапуска, уже начатый запрос сохраняет исходное подключение. Кнопка
-«Проверить доступ» отдельно проверяет TAP и Data Delivery, не отправляя
-задач. Успешный ответ относится к проверенному адресу. Доступ к отдельным
-продуктам и остаток квоты определяются архивом. Приоритет имеют заданные
-в окружении или `.env` значения.
-
-`GCRP_DATA_DIR` меняет папку данных. При переносе всей папки пути в метаданных
-обновляются с резервной копией; исходные измерения не изменяются.
-
-## Команды
-
-```sh
-gcrp audit
-gcrp catalogue
-gcrp import-harris
-gcrp catalogue --search "NGC 5139"
+.venv/bin/python -m streamlit run src/gcrp/ui.py              # open http://127.0.0.1:8501
+gcrp catalogue --search "NGC 5139"                            # CLI examples
 gcrp new-run "NGC 5272" --plan-only
-gcrp new-run "NGC 5272" --radius 0.75
-gcrp run RUN_ID
-gcrp analyse RUN_ID
-gcrp runs
-gcrp probe-delivery
-gcrp probe-datalink
-gcrp probe-products
-gcrp real-smoke
-gcrp real-smoke --passes 3
-gcrp sensitivity RUN_ID
-gcrp structure RUN_ID
-gcrp report RUN_ID report.html
-gcrp report RUN_ID report.pdf
-gcrp report RUN_ID report.docx
-gcrp export RUN_ID --format fits
-gcrp batch --host "Milky Way"
-gcrp batch --host "Milky Way" --enqueue
-gcrp worker
 ```
 
-Интерфейс использует устойчивую очередь и один локальный обработчик.
-В каталоге можно открыть скопление прямо из найденной карточки и отобрать
-объекты с сохранёнными исследованиями. При возвращении к каталогу поиск и
-фильтры сохраняются. Профиль загружает выбранную вкладку, диаграмму можно
-выбрать из списка, а данные звезды открыть из строки таблицы.
-В разделе «Исследования» можно найти скопление для нового запуска и открыть
-карточку любого сохранённого запуска. Режим «Звёзды скопления» загружает основную
-таблицу Gaia DR4 `gaia_source` по выбранной области и сразу переходит к расчёту
-членства. Он работает с основной выборкой Gaia, поэтому плотные области и
-задачи, которым нужны специализированные наблюдения, можно изучить в режиме
-«Дополнительные данные». Кнопка «Дополнить исследование» открывает новый запуск
-с теми же настройками и областью. Для той же области он использует сохранённую
-выгрузку, а расширенные данные записывает в отдельное исследование.
+> The app interface and most documentation are in **Russian**.
 
-В разделе «Проекты» можно создать именованную подборку и добавить в неё
-сохранённые исследования. Одно исследование можно добавить в несколько проектов.
-«Сравнить исследования» сопоставляет два завершённых запуска одного скопления
-по Gaia source_id. Видны совпадения выборок, переходы между сохранёнными
-категориями и разница вероятностей в процентных пунктах. Разница считается
-только при наличии обеих оценок. В сравнение можно включить импортированные исследования.
-Чтобы передать исследование, откройте «Экспорт → Файл для коллеги». ZIP содержит
-подготовленную таблицу источников, сохранённые оценки членства и отчёт, если они
-рассчитаны, настройки и сведения о данных. Исходные пакеты Gaia доступны в экспорте
-таблиц у автора. Коллега открывает ZIP через «Исследования → Импортировать исследование».
-Импорт работает локально и повторно открывает уже сохранённую копию того же архива.
+## Documentation
 
-В центре диаграммы показано среднее заполнение трёх равных секторов.
-Процент описывает пройденные шаги. По нему нельзя оценить оставшееся время.
-В загрузке каждой таблице TAP отведена одна доля, отдельные доли получают
-Data Delivery и изображения, если они запрошены. Для основной таблицы в долю
-входят исходный подсчёт строк, пакеты и итоговая проверка. Для дополнительных
-таблиц учитываются выполненные пакеты ID. Подготовка и анализ содержат по
-три контрольных шага. Последний шаг анализа засчитывается после записи итогового
-статуса исследования. При неполной загрузке её сектор отмечается отдельно.
+[User guide](docs/user_guide.md) (RU) · [Install & update](desktop/INSTALL.md) (RU) · [Methodology](docs/methodology.md) (RU) · [Architecture](docs/architecture.md) (RU) · [Technical reference](docs/reference.ru.md) (RU) · [Changelog](CHANGELOG.md) (RU) · [Building installers](desktop/BUILD.md) (RU) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Для каждого исследования локальный кэш `display_progress.sqlite` хранит
-максимальное показанное заполнение секторов. Список, карточка и заново открытая
-вкладка используют одну отметку. При повторе операции счётчики показывают
-текущую попытку. Кэш не участвует в научных расчётах и экспорте.
+Bugs and ideas: [Issues](https://github.com/daniilIudin/GCRP/issues/new/choose). Never post your Gaia@AIP token.
 
-Карточка считает запросы из всех попыток исследования по сохранённым
-связям. В карточке раскрываются подробности прогресса и прогноз TAP.
-Прогноз TAP добавляет к числу известных запросов один или два запроса на
-оставшийся исходный пакет текущего плана. Повторы и дробление могут поднять
-эту оценку. При незавершённых входных таблицах прогноз относится к текущему проходу.
-Для таблицы `all_source_flags` GCRP может сохранить пакет сразу после выгрузки,
-если получено ровно по одной записи на каждый запрошенный Gaia source_id.
-При несовпадении используется подсчёт строк и проверка выгрузки по этому числу.
-В разделе «Доступ к Gaia → Режим загрузки» можно включить две одновременные
-загрузки независимых дополнительных таблиц. Каждая использует отдельную
-HTTPS-сессию с тем же основным токеном, если он настроен в «Профиле».
-Задания, уже отправленные из старой версии, используют свой исходный ключ при возобновлении.
-При ответе HTTP 429 планировщик переходит на одну таблицу за раз.
-«Настройки» в боковом меню позволяют выбрать числовой, читаемый или короткий
-формат времени. Видимые столбцы в журнале настраиваются через меню «Столбцы».
-Обе настройки хранятся в локальном `display_preferences.json`.
-Как только сохранена основная модель членства, на вкладках «Результаты»,
-«Диаграммы» и «Звёзды» появляются вероятности. Вкладка открытого исследования
-обновляется при смене этого этапа. После сохранения итоговых параметров доступны отчёт и экспорт. GMM и HDBSCAN запускаются отдельно по запросу.
+## Acknowledgements
 
-Позиционная загрузка одним начальным запросом проверяет число строк и
-границы `source_id`, затем отдельно сверяет число загруженных строк.
-Переменная `GCRP_POSITION_PAGE_ROWS` позволяет подобрать размер пакета
-для новых выгрузок. При возобновлении используется ранее записанный план.
-Для спектров и эпох можно указать точный список Gaia DR4 `source_id` или
-выбрать всю область. Эта настройка ограничивает только Data Delivery.
-
-Для TAP-задания со статусом `submission_uncertain` в блоке «Запросы Gaia»
-доступны сохранённый ADQL и отправка новой связанной попытки. Общий журнал
-запросов расположен в разделе «Доступ к Gaia». Исходная
-попытка могла быть принята архивом. Решение о повторе принимает пользователь.
-Задачи получают постоянные локальные номера вида `GCRP-000001` внутри
-базы. Поиск в журнале принимает локальный номер, идентификатор Gaia TAP
-или сохранённый адрес задания. Прежние записи получают номера при обновлении.
-Фильтры «Служба» и «Статус» можно сочетать. Поиск по номеру в общем журнале
-находит также записи вне выбранного фильтра. Журнал показывает страницы по
-порядку внутреннего номера, а CSV выгружает все отфильтрованные записи.
-Короткая инструкция по всему процессу открывается из бокового меню.
-«Хранилище» показывает размеры, запускает `VACUUM` и позволяет выбрать
-резервные копии переноса и свободные снимки схемы для удаления.
-Новые параметры создают новую версию анализа; готовый отчёт не заменяется.
-`real-smoke` — отдельный эксперимент по всем строкам `gaia_source` в
-областях M3, 47 Tuc, Omega Cen и M13 с контрольными кольцами. Он не заменяет
-многопродуктовую загрузку и обработку всего каталога.
-
-## Данные и наука
-
-`data/raw` содержит оригиналы; `requests` — входные ID для TAP Upload;
-`research/<run_id>` — нормализованную таблицу, membership, модель, отчёт,
-снимок конфигурации и исходного кода; `exports` — CSV/FITS/Parquet,
-JSON-описания колонок и автономный HTML-отчёт. PDF и DOCX из вкладки
-«Экспорт» сохраняются в `reports`. SQLite хранит каталог,
-публикации, задачи, версии и индексы. WAL требует локального диска.
-
-Нет глобального TOP N или фильтра по величине. Пакеты по 50 000 строк
-не ограничивают выборку. Все качества и звёзды поля остаются в оригиналах.
-ID сохраняются как int64 и строки JSON. Произвольные ID разных релизов
-не отождествляются. Отсутствие загруженного продукта не означает отсутствия
-данных у звезды.
-
-Основной метод учитывает ошибки, ковариации и пропущенные параллаксы/RV;
-консервативная рабочая модель требует двух собственных движений. Недостаток
-данных даёт `insufficient_data`, а не метку поля. Дополнительно можно сравнить GMM и HDBSCAN.
-CMD-модель доступна экспериментально. AP Gaia остаются модельными оценками.
-Ошибки результатов условны на выбранную модель. Расстояния по 1/plx,
-возраста, динамические массы и полная популяция автоматически не публикуются
-без необходимых внешних моделей, калибровок и полноты.
-
-Подробности: [архитектура](docs/architecture.md),
-[методология](docs/methodology.md), [состояние проверок](docs/implementation_status.md),
-[инвентаризация API](docs/api_inventory.csv), [форматы отчётов](docs/report_formats.md).
-
-## Проверки
-
-`python -m pytest -q` проверяет математику, целостность, разбиение, экспорт
-и перенос данных. Контролируемые примеры используются только для модульных
-тестов. Реальные сетевые и научные проверки сохраняются в `data/audit`,
-`data/experiments` и папках исследований. Пропущенный pytest не считается
-успешной интеграционной проверкой.
-
-Источники: [Gaia DR4](https://gea.esac.esa.int/archive/documentation/GDR4/),
-[Gaia@AIP](https://gaia.aip.de/cms/services/scripted-access/),
-[Data Delivery](https://gaia.aip.de/cms/services/data-delivery-service/),
-[DataLink](https://gaia.aip.de/cms/services/datalink/),
-[Harris](https://physics.mcmaster.ca/Fac_Harris/mwgc.dat),
-[SIMBAD](https://simbad.cds.unistra.fr/),
-[Vasiliev–Baumgardt v2](https://doi.org/10.5281/zenodo.4891252),
-[HUGS](https://doi.org/10.17909/T9810F).
-Сохраняйте библиографию и acknowledgement ESA/Gaia/DPAC/AIP в публикациях.
+Built on Gaia DR4 ([ESA/Gaia/DPAC](https://gea.esac.esa.int/archive/documentation/GDR4/)), [Gaia@AIP](https://gaia.aip.de/cms/services/scripted-access/), [SIMBAD](https://simbad.cds.unistra.fr/), the [Harris catalogue](https://physics.mcmaster.ca/Fac_Harris/mwgc.dat), [Vasiliev & Baumgardt v2](https://doi.org/10.5281/zenodo.4891252) and [HUGS](https://doi.org/10.17909/T9810F). Keep the ESA/Gaia/DPAC/AIP acknowledgement in publications. Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
