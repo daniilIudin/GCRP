@@ -7,6 +7,7 @@
 [![Последний релиз](https://img.shields.io/github/v/release/daniilIudin/GCRP?style=flat-square&color=6DD9CD&label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/daniilIudin/GCRP/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/daniilIudin/GCRP/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/daniilIudin/GCRP/actions/workflows/ci.yml)
 [![Скачиваний](https://img.shields.io/github/downloads/daniilIudin/GCRP/total?style=flat-square&color=6DD9CD&label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9)](https://github.com/daniilIudin/GCRP/releases)
+[![License](https://img.shields.io/badge/license-MIT-6DD9CD?style=flat-square)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?style=flat-square)
 ![Платформы](https://img.shields.io/badge/macOS%20(Apple%20Silicon)%20%C2%B7%20Windows%20x64-132139?style=flat-square)
 
@@ -96,6 +97,10 @@ gcrp new-run "NGC 5272" --radius 0.75         # запустить исслед�
 ## Участие
 
 Ошибки и идеи принимаются в [Issues](https://github.com/daniilIudin/GCRP/issues/new/choose), код — через pull request. Правила описаны в [CONTRIBUTING.md](CONTRIBUTING.md). Не публикуйте свой токен Gaia@AIP в issue.
+
+## Лицензия
+
+[MIT](LICENSE). Встроенные шрифты и сторонние библиотеки сохраняют свои лицензии, см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Благодарности и данные
 

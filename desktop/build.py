@@ -119,7 +119,7 @@ def write_payload(seed_archive, directory):
 
 def add_clean(archive, file, name, old_root):
     content = file.read_bytes()
-    for pattern in (old_root.encode(), b"/Users/artem", b".state/publisher-key"):
+    for pattern in (old_root.encode(), str(Path.home()).encode(), b".state/publisher-key"):
         if pattern in content:
             raise ValueError(f"Local path or credential reference in payload entry {name}")
     archive.write(file, name)
@@ -206,7 +206,7 @@ def build(seed, output):
         compile_launcher(source, windows, system="windows", architecture="amd64", version=version)
         mac = bundle_mac(source, work, work, version)
         for artifact in (mac, windows):
-            assert artifact.stat().st_size < 100_000_000, "VibeDock limit is 100 MB"
+            assert artifact.stat().st_size < 100_000_000, "Installer is larger than the expected 100 MB"
         for artifact in (mac, windows):
             with artifact.open("rb") as file:
                 digest = hashlib.file_digest(file, "sha256").hexdigest()

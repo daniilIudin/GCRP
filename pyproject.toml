@@ -7,6 +7,7 @@ name = "gcrp"
 version = "1.1.1"
 description = "Local reproducible Gaia DR4 globular-cluster research"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 dependencies = [
   "requests>=2.32,<3", "python-dotenv>=1,<2", "pyvo>=1.7,<2",
   "astropy>=6.1,<8", "numpy>=1.26,<3", "scipy>=1.12,<2",

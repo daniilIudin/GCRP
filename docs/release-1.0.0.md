@@ -75,9 +75,9 @@ python scripts/check_frozen_cohort.py data/research/10d14d9f-5de5-4fae-b0b5-d1bf
 
 ## Проверка публикации
 
-В [VibeDock](https://vibedock-artem.zakirovs.chatgpt.site) опубликован один стабильный релиз 1.0.0 с двумя пакетами. Оба файла полностью скачаны из публичного каталога. Размеры и SHA-256 совпали с локальными сборками.
+При выпуске 1.0.0 был опубликован один стабильный релиз с двумя пакетами. Оба файла полностью скачаны из публичного каталога. Размеры и SHA-256 совпали с локальными сборками. Актуальные сборки смотрите в [релизах GitHub](https://github.com/daniilIudin/GCRP/releases).
 
 | Пакет | Байт | SHA-256 |
 |---|---:|---|
-| [GCRP-1.0.0-mac-arm64.zip](https://vibedock-artem.zakirovs.chatgpt.site/download/728cdd1b-4ff0-4132-98b3-864cb09aaca6) | 28583947 | `6135a79def8096004bddc369836264af199086ebe9d9417a6d8ba6dec957332a` |
-| [GCRP-1.0.0-windows-x64.exe](https://vibedock-artem.zakirovs.chatgpt.site/download/9563055f-b264-4ed8-866f-d248c6a0c6ed) | 34691584 | `87f82bd936b4a1c6a9eae878360e77a00faa72430beb90cd4caa31c4ef98eef0` |
+| GCRP-1.0.0-mac-arm64.zip | 28583947 | `6135a79def8096004bddc369836264af199086ebe9d9417a6d8ba6dec957332a` |
+| GCRP-1.0.0-windows-x64.exe | 34691584 | `87f82bd936b4a1c6a9eae878360e77a00faa72430beb90cd4caa31c4ef98eef0` |

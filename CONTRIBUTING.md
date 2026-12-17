@@ -45,3 +45,7 @@ Live Gaia checks run only on request: `GCRP_INTEGRATION=1 GAIA_TOKEN=... pytest 
 ## Releases
 
 See [docs/RELEASING.md](docs/RELEASING.md).
+
+## License
+
+By contributing you agree that your contribution is licensed under the [MIT License](LICENSE) of this project.

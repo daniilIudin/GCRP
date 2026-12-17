@@ -1,5 +1,7 @@
 # Third-party notices
 
+GCRP itself is released under the [MIT License](LICENSE). The components below keep their own licenses.
+
 | Component | Location | License |
 |---|---|---|
 | Liberation Serif fonts | `src/gcrp/fonts/` | SIL Open Font License 1.1 (`LICENSE-Liberation.txt`) |

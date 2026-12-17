@@ -31,7 +31,7 @@ def package(project,output,include_research=False):
         sources.extend(p for p in (project/folder).rglob("*") if p.is_file() and "__pycache__" not in p.parts and not p.name.endswith(".pyc"))
     sources.extend(p for p in (project/"desktop").glob("*") if p.is_file() and p.suffix in {".go",".html",".md",".py",".mod"})
     sources.append(project/"desktop/vendor/PySocks-1.7.1-py3-none-any.whl")
-    sources.extend(project/name for name in ("README.md","README.ru.md","pyproject.toml","requirements.lock.txt","start.ps1","start.command",".env.example",".gitignore"))
+    sources.extend(project/name for name in ("README.md","README.ru.md","LICENSE","pyproject.toml","requirements.lock.txt","start.ps1","start.command",".env.example",".gitignore"))
     with tempfile.TemporaryDirectory(prefix="gcrp-package-") as temporary:
         seed=Path(temporary)/"data";seed.mkdir()
         sqlite_backup(store.root/"gcrp.sqlite",seed/"gcrp.sqlite")

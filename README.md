@@ -7,6 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/daniilIudin/GCRP?style=flat-square&color=6DD9CD)](https://github.com/daniilIudin/GCRP/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/daniilIudin/GCRP/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/daniilIudin/GCRP/actions/workflows/ci.yml)
 [![Downloads](https://img.shields.io/github/downloads/daniilIudin/GCRP/total?style=flat-square&color=6DD9CD)](https://github.com/daniilIudin/GCRP/releases)
+[![License](https://img.shields.io/badge/license-MIT-6DD9CD?style=flat-square)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?style=flat-square)
 ![Platforms](https://img.shields.io/badge/macOS%20(Apple%20Silicon)%20%C2%B7%20Windows%20x64-132139?style=flat-square)
 
@@ -76,6 +77,10 @@ gcrp new-run "NGC 5272" --plan-only
 [User guide](docs/user_guide.md) (RU) · [Install & update](desktop/INSTALL.md) (RU) · [Methodology](docs/methodology.md) (RU) · [Architecture](docs/architecture.md) (RU) · [Technical reference](docs/reference.ru.md) (RU) · [Changelog](CHANGELOG.md) (RU) · [Building installers](desktop/BUILD.md) (RU) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Bugs and ideas: [Issues](https://github.com/daniilIudin/GCRP/issues/new/choose). Never post your Gaia@AIP token.
+
+## License
+
+[MIT](LICENSE). Bundled fonts and vendored libraries keep their own licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Acknowledgements
 
