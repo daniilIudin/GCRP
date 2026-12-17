@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcrp"
+version = "1.1.1"
+description = "Local reproducible Gaia DR4 globular-cluster research"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.32,<3", "python-dotenv>=1,<2", "pyvo>=1.7,<2",
+  "astropy>=6.1,<8", "numpy>=1.26,<3", "scipy>=1.12,<2",
+  "scikit-learn>=1.6,<2", "hdbscan>=0.8.44,<0.9", "pyarrow>=17,<24", "plotly>=5.24,<7",
+  "streamlit>=1.68,<2", "pandas>=2.2,<4", "keyring>=25,<26",
+  "reportlab>=4.4.9,<5", "python-docx>=1.2,<2"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+gcrp = "gcrp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gcrp = ["membership_trees.npz", "fonts/*.ttf", "fonts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: real remote Gaia@AIP requests"]
+

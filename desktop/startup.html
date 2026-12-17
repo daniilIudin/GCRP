@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{if and (not .Closing) (not .Error) (not .URL)}}<meta http-equiv="refresh" content="2">{{end}}
+  <title>GCRP · {{if .Closing}}{{.Stage}}{{else}}Запуск{{end}}</title>
+  <style>
+    :root{color-scheme:dark}body{font:16px system-ui;margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1424;color:#edf4ff}
+    main{box-sizing:border-box;margin:20px;width:min(570px,90vw);padding:36px;border-radius:18px;border:1px solid #2b405b;background:#132139}
+    header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:22px 0 10px}
+    p{line-height:1.5}a{color:#6dd9cd}progress{display:block;width:100%;accent-color:#69cfc4;margin:12px 0}
+    code{font-size:12px;overflow-wrap:anywhere;color:#b8c9de}.action,button{font:inherit;border:1px solid #59728d;border-radius:9px;padding:10px 15px;background:#182a43;color:#edf4ff;text-decoration:none;display:inline-block}
+    .action,.retry{background:#6dd9cd;border-color:#6dd9cd;color:#0b1424;font-weight:650}button{cursor:pointer}.error{color:#ffc1bc}small{color:#b8c9de}details{margin:20px 0}summary{cursor:pointer}
+    #lan{padding:18px;background:#0b192b;border:1px solid #36616a;border-radius:12px;overflow-wrap:anywhere}
+    .connect{display:flex;align-items:center;gap:18px}.connect img{width:165px;max-width:100%;border-radius:9px;image-rendering:pixelated}
+    .connect strong{color:#6dd9cd}.connect p{margin:.5em 0;font-size:15px}.connect code{font-size:14px;color:#edf4ff}
+    #lan details{margin:15px 0;border-top:1px solid #2b405b;padding-top:12px}
+    @media(max-width:620px){main{padding:20px}.connect{flex-direction:column;align-items:center;text-align:center;gap:12px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>GCRP</h1><small>Gaia DR4 · {{.Version}}</small></header>
+    <h2>{{.Stage}}</h2>
+    {{if .Closing}}
+      <p>Эту вкладку можно закрыть. Чтобы вернуться к сохранённым исследованиям, снова откройте GCRP.</p>
+      {{if .OtherSessions}}
+        <h2>Продолжают работать</h2>
+        <p>Чтобы закрыть другой сеанс, выберите его версию и нажмите «Закрыть этот сеанс GCRP».</p>
+        {{range .OtherSessions}}<p><a href="{{.URL}}">{{.Name}}</a></p>{{end}}
+      {{end}}
+    {{else}}
+    {{if and (not .URL) (not .PanelUnavailable)}}
+      <progress max="{{.Total}}" value="{{.Step}}" aria-label="Этап запуска"></progress>
+      {{if .Step}}<small>Этап {{.Step}} из {{.Total}}</small>{{end}}
+    {{end}}
+    {{if .Error}}
+      <p class="error" role="alert">{{.Error}}</p>
+      {{if eq .Step 2}}<p><a href="https://www.python.org/downloads/release/python-3119/">Установщики Python 3.11</a></p>{{end}}
+      <form method="post" action="/retry">
+        <input type="hidden" name="control" value="{{.Control}}">
+        <button class="retry">Повторить</button>
+      </form>
+    {{else if .URL}}
+      <p><a class="action" href="{{.URL}}" target="_blank" rel="noopener">Открыть научную панель</a></p>
+      <p>Эту вкладку можно закрыть. В боковом меню панели есть «Управление сеансами» и «Завершить работу GCRP».</p>
+      {{if .LAN.URL}}
+      <section id="lan">
+        <div class="connect">
+          {{if .LAN.QR}}<img src="{{.LAN.QR}}" alt="QR-код с адресом GCRP">{{end}}
+          <div><strong>Локальная сеть включена</strong>
+            <p>Подключитесь к той же сети. {{if .LAN.QR}}Наведите камеру телефона на QR-код или откройте адрес вручную.{{else}}Откройте адрес на другом устройстве.{{end}}</p>
+            <code>{{.LAN.URL}}</code>
+          </div>
+        </div>
+        <details><summary>Показать код входа и отпечаток</summary>
+          <p style="font-size:26px;letter-spacing:4px">{{.LAN.Code}}</p>
+          <p>Сверьте SHA-256 локального сертификата перед вводом кода.</p><code>{{.LAN.Fingerprint}}</code>
+        </details>
+        <details{{if .LANCheck}} open{{end}}>
+          <summary>Если на телефоне пустая вкладка</summary>
+          <p>Другие устройства в этой сети, время основного компьютера</p>
+          <p>Начало HTTPS · {{or .LAN.Activity.Hello "нет попыток"}}<br>
+             Запрос формы входа · {{or .LAN.Activity.Page "не поступал"}}<br>
+             Вход по коду · {{or .LAN.Activity.Login "ещё не выполнен"}}</p>
+          <p>Если в Chrome на iPhone открывается about:blank, вставьте адрес целиком в строку Safari. Сверьте отпечаток сертификата перед вводом кода. Если проверить его не получается, не вводите код.</p>
+          <a href="/status?network=check#lan">Обновить сведения</a>
+        </details>
+        <small>Сменить код и отключить доступ можно в боковом меню научной панели.</small>
+      </section>
+      {{else if .LAN.Error}}<p class="error">{{.LAN.Error}}</p>{{end}}
+    {{else if .PanelUnavailable}}
+      <p>Эта страница будет проверять соединение каждые две секунды.</p>
+    {{else if eq .Step 5}}
+      <p>Первый запуск может занять несколько минут. Сохраняйте соединение с интернетом.</p>
+    {{end}}
+    {{if .OtherSessions}}
+      <details><summary>Другие запущенные сеансы GCRP</summary>
+        {{range .OtherSessions}}<p><a href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a></p>{{end}}
+      </details>
+    {{end}}
+    <details><summary>Технический журнал</summary><p><code>{{.LogPath}}</code></p></details>
+    <form method="post" action="/stop">
+      <input type="hidden" name="control" value="{{.Control}}">
+      <button>Закрыть этот сеанс GCRP</button>
+    </form>
+    {{end}}
+  </main>
+</body>
+</html>

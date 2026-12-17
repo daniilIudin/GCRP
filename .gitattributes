@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Windows scripts keep CRLF; macOS launcher must stay LF
+*.ps1 text eol=crlf
+start.command text eol=lf
+
+# Binary assets
+*.npz binary
+*.ttf binary
+*.whl binary
+
+# Keep language statistics and diffs meaningful
+desktop/vendor/** linguist-vendored
+docs/api_inventory.csv linguist-generated

@@ -1,0 +1,42 @@
+name: Release
+
+# Push a tag like v1.1.2 after the changelog entry is merged.
+# Creates a DRAFT GitHub release with source and notes. Installers need the
+# catalogue seed and Apple signing, so they are attached by hand (docs/RELEASING.md).
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Tag must match every version in the repo
+        run: python scripts/check_version.py --tag "${GITHUB_REF_NAME}"
+      - run: python -m pip install -r requirements.lock.txt
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pytest -q -m "not integration"
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          python - <<'PY'
+          import os, re, pathlib
+          version = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## \[{re.escape(version)}\].*?\n(.*?)(?=^## \[|\Z)", text, re.M | re.S)
+          pathlib.Path("release-notes.md").write_text(m.group(1).strip() + "\n", encoding="utf-8")
+          PY
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --draft \
+            --title "GCRP ${GITHUB_REF_NAME#v}" --notes-file release-notes.md

@@ -1,0 +1,46 @@
+name: Bug report / Ошибка
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Russian is fine. **Never paste your `GAIA_TOKEN`**, `.env` contents or screenshots showing them.
+  - type: input
+    id: version
+    attributes:
+      label: GCRP version
+      description: For example 1.1.1 (see `pyproject.toml` if running from source)
+    validations: { required: true }
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run GCRP?
+      options: [macOS installer (.app), Windows installer (.exe), From source]
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes:
+      label: OS and hardware
+      placeholder: macOS 15 / Apple M2, Windows 11 / i5
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (cluster, options, model)
+  - type: textarea
+    id: diag
+    attributes:
+      label: Diagnostic JSON (for download or Gaia connection failures)
+      description: GCRP 1.1.1+ can produce local diagnostics as JSON (see the user guide section on interrupted Gaia connections). Review it before posting.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      render: text

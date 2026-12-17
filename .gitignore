@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local config. Never commit a real Gaia token.
+.env
+.env.*
+!.env.example
+
+# Local research data (catalogue, downloads, results). Large and regenerable.
+data/
+
+# Build output and release artifacts (installers, seed catalogue zip)
+dist/
+outputs/
+*.log
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
