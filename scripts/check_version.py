@@ -31,6 +31,8 @@ def main() -> int:
     found["README.md"] = re.search(r"Source version on this branch: \*\*(\d+\.\d+\.\d+)\*\*", readme).group(1)
     readme_ru = (ROOT / "README.ru.md").read_text(encoding="utf-8")
     found["README.ru.md"] = re.search(r"Версия исходного кода в этой ветке: \*\*(\d+\.\d+\.\d+)\*\*", readme_ru).group(1)
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    found["CITATION.cff"] = re.search(r"^version:\s*(\d+\.\d+\.\d+)", citation, re.M).group(1)
     if tag:
         found["git tag"] = tag.removeprefix("v")
 

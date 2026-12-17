@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use GCRP in your research, please cite it as below."
+title: "GCRP: Gaia DR4 Globular Cluster Research Platform"
+type: software
+version: 1.1.1
+license: MIT
+repository-code: "https://github.com/daniilIudin/GCRP"
+url: "https://github.com/daniilIudin/GCRP"
+abstract: "A local, reproducible research platform for globular clusters in Gaia DR4: catalogue search, resumable Gaia@AIP downloads, membership models, charts, sky maps and exports."
+keywords:
+  - Gaia DR4
+  - globular clusters
+  - stellar membership
+  - astronomy
+authors:
+  - family-names: Iudin
+    given-names: Daniil
+  - family-names: Chekhlov
+    given-names: Artem

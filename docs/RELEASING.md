@@ -4,7 +4,7 @@ Branching: trunk-based. `main` is always releasable; work happens in short-lived
 
 ## 1. Prepare (PR into `main`)
 
-1. Bump the version in **all five** places: `pyproject.toml`, `src/gcrp/__init__.py`, the top `## [X.Y.Z]` entry of `CHANGELOG.md` (rename `Unreleased`), and the version line in **both** `README.md` and `README.ru.md`.
+1. Bump the version in **all six** places: `pyproject.toml`, `src/gcrp/__init__.py`, the top `## [X.Y.Z]` entry of `CHANGELOG.md` (rename `Unreleased`), the version line in **both** `README.md` and `README.ru.md`, and `version:` in `CITATION.cff`.
 2. Add `docs/release-X.Y.Z.md` with the checks you actually ran (see `release-1.1.0.md` for the format).
 3. `python scripts/check_version.py` must pass. CI runs it too.
 
