@@ -35,7 +35,7 @@ Before the first launch:
 
 1. Install [CPython 3.11](https://www.python.org/downloads/release/python-3119/). On first start GCRP downloads its scientific libraries from PyPI (internet needed once).
 2. **macOS:** unzip, move `GCRP.app` to Applications, open it. The app is not notarized by Apple; if macOS blocks it, go to System Settings → Privacy & Security → *Open Anyway*.
-3. **Windows:** run the `.exe`. It is not code-signed, so SmartScreen may warn: *More info → Run anyway*. The Windows build has not yet been verified on real hardware; please [report problems](https://github.com/daniilIudin/GCRP/issues/new/choose).
+3. **Windows:** run the `.exe`. It is not code-signed, so SmartScreen may warn: *More info → Run anyway*. The Windows build has been tested by the project team on Windows 11 x64; please [report problems](https://github.com/daniilIudin/GCRP/issues/new/choose).
 4. Fetching new data needs a [Gaia@AIP](https://gaia.aip.de/) token. Browsing existing results works offline.
 
 > Source version on this branch: **1.1.1**

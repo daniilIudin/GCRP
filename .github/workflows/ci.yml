@@ -32,8 +32,8 @@ jobs:
   python:
     name: Python tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    # Windows x64 is a target platform but has not been verified on real
-    # hardware yet (see docs/implementation_status.md). Report, don't block.
+    # The Windows installer is verified by hand on Windows 11 x64. This CI job is
+    # new and not yet proven stable, so it reports without blocking merges.
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
