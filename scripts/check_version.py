@@ -28,7 +28,7 @@ def main() -> int:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     found["CHANGELOG.md (top entry)"] = re.search(r"^## \[(\d+\.\d+\.\d+)\]", changelog, re.M).group(1)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    found["README.md"] = re.search(r"Текущая версия: (\d+\.\d+\.\d+)", readme).group(1)
+    found["README.md"] = re.search(r"Версия исходного кода в этой ветке: \*\*(\d+\.\d+\.\d+)\*\*", readme).group(1)
     if tag:
         found["git tag"] = tag.removeprefix("v")
 

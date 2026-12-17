@@ -1,0 +1,44 @@
+name: Release assets
+
+# When you publish a release, add copies of the installers under fixed names so the
+# README links (…/releases/latest/download/GCRP-mac-arm64.zip) always point at the
+# newest version, and publish SHA256SUMS.
+#
+# Attach the two versioned installers to the draft release BEFORE publishing:
+#   GCRP-X.Y.Z-mac-arm64.zip   and   GCRP-X.Y.Z-windows-x64.exe
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  stable-names:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Download versioned installers
+        run: |
+          mkdir assets && cd assets
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'GCRP-*-mac-arm64.zip' --pattern 'GCRP-*-windows-x64.exe'
+          ls -l
+          test "$(ls | wc -l)" -eq 2 || { echo "::error::Expected exactly one mac and one Windows installer attached to $TAG"; exit 1; }
+
+      - name: Create stable names and checksums
+        working-directory: assets
+        run: |
+          cp GCRP-*-mac-arm64.zip     GCRP-mac-arm64.zip
+          cp GCRP-*-windows-x64.exe   GCRP-windows-x64.exe
+          sha256sum GCRP-*.zip GCRP-*.exe | sort -k2 > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Upload
+        working-directory: assets
+        run: |
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            GCRP-mac-arm64.zip GCRP-windows-x64.exe SHA256SUMS
